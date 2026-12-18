@@ -1,0 +1,57 @@
+# Example global mcpweave registry (~/.config/mcpweave/servers.yaml)
+version: 1
+
+settings:
+  # Keep ${VAR} placeholders intact by default; pass --resolve-secrets when materializing
+  resolve_secrets: false
+  backup_keep: 20
+
+targets:
+  claude-code:
+    enabled: true
+  claude-desktop:
+    enabled: true
+    # Automatically bridges remote HTTP/SSE servers via `npx -y mcp-remote`
+    bridge_unsupported_transports: true
+  codex:
+    enabled: true
+  antigravity:
+    enabled: true
+    # Set `use_legacy_server_url: true` only for older Antigravity releases
+    options:
+      use_legacy_server_url: false
+  minimax:
+    enabled: true
+  zai:
+    enabled: true
+
+servers:
+  github:
+    description: GitHub repositories, PRs, and issues
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-github"]
+    env:
+      # Compiles to `env_vars = ["GITHUB_PERSONAL_ACCESS_TOKEN"]` on Codex
+      GITHUB_PERSONAL_ACCESS_TOKEN: "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+
+  linear:
+    description: Linear issue tracking (Streamable HTTP)
+    transport: http
+    url: "https://mcp.linear.app/mcp"
+    headers:
+      # Compiles to `bearer_token_env_var = "LINEAR_API_KEY"` on Codex
+      Authorization: "Bearer ${LINEAR_API_KEY}"
+    profiles: ["work"]
+
+  postgres-local:
+    description: Local dev database
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-postgres", "${LOCAL_DATABASE_URL:-postgres://localhost:5432/dev}"]
+    exclude: ["claude-desktop"]
+
+  legacy-sse-tool:
+    description: Legacy SSE server (auto-bridged via mcp-remote on Antigravity & Claude Desktop)
+    transport: sse
+    url: "https://mcp.legacy-service.example.com/sse"
+    headers:
+      X-API-Key: "${LEGACY_API_KEY}"

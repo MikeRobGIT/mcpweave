@@ -1,0 +1,16 @@
+# Example project-scoped mcpweave registry (<repo>/.mcpweave.yaml)
+# Safe to commit to Git — secrets stay in shell env or gitignored .env!
+version: 1
+
+servers:
+  project-db:
+    description: Read-only project analytics DB
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-postgres", "${PROJECT_READONLY_DB_URL}"]
+
+  internal-docs:
+    transport: http
+    url: "https://mcp.internal.example.com/mcp"
+    headers:
+      Authorization: "Bearer ${INTERNAL_MCP_TOKEN}"
+    timeout_ms: 30000

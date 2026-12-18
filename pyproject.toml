@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcpweave"
+version = "0.1.0"
+description = "Define MCP servers once. Weave them safely into 28 AI coding harnesses (Claude, Codex, Antigravity, MiniMax, Z.ai, Cursor, Windsurf, VS Code, Zed, OpenCode, Gemini CLI, Goose, and more)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+  { name = "mcpweave contributors" }
+]
+keywords = ["mcp", "model-context-protocol", "claude", "codex", "antigravity", "minimax", "zai", "ai-coding", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Build Tools",
+]
+dependencies = [
+  "pydantic>=2.6,<3",
+  "PyYAML>=6.0",
+  "tomlkit>=0.13",
+  "typer>=0.12",
+  "rich>=13.7",
+  "watchdog>=4.0",
+  "prompt_toolkit>=3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/MikeRobGIT/mcpweave"
+Repository = "https://github.com/MikeRobGIT/mcpweave"
+Issues = "https://github.com/MikeRobGIT/mcpweave/issues"
+
+[project.scripts]
+mcpweave = "mcpweave.cli.app:main"
+
+[project.entry-points."mcpweave.adapters"]
+claude-code = "mcpweave.adapters.claude_code:ClaudeCodeAdapter"
+claude-desktop = "mcpweave.adapters.claude_desktop:ClaudeDesktopAdapter"
+codex = "mcpweave.adapters.codex:CodexAdapter"
+antigravity = "mcpweave.adapters.antigravity:AntigravityAdapter"
+minimax = "mcpweave.adapters.minimax:MiniMaxAdapter"
+zai = "mcpweave.adapters.zai:ZaiAdapter"
+cursor = "mcpweave.adapters.ide_editors:CursorAdapter"
+windsurf = "mcpweave.adapters.ide_editors:WindsurfAdapter"
+vscode = "mcpweave.adapters.ide_editors:VSCodeAdapter"
+zed = "mcpweave.adapters.ide_editors:ZedAdapter"
+kiro = "mcpweave.adapters.ide_editors:KiroAdapter"
+trae = "mcpweave.adapters.ide_editors:TraeAdapter"
+cline = "mcpweave.adapters.extensions:ClineAdapter"
+roo-code = "mcpweave.adapters.extensions:RooCodeAdapter"
+kilo-code = "mcpweave.adapters.extensions:KiloCodeAdapter"
+continue = "mcpweave.adapters.extensions:ContinueAdapter"
+gemini-cli = "mcpweave.adapters.cli_agents:GeminiCliAdapter"
+copilot-cli = "mcpweave.adapters.cli_agents:CopilotCliAdapter"
+opencode = "mcpweave.adapters.opencode:OpenCodeAdapter"
+goose = "mcpweave.adapters.goose:GooseAdapter"
+amp = "mcpweave.adapters.cli_agents:AmpAdapter"
+factory = "mcpweave.adapters.cli_agents:FactoryAdapter"
+qwen-code = "mcpweave.adapters.cli_agents:QwenCodeAdapter"
+amazon-q = "mcpweave.adapters.cli_agents:AmazonQAdapter"
+augment = "mcpweave.adapters.cli_agents:AugmentAdapter"
+crush = "mcpweave.adapters.cli_agents:CrushAdapter"
+kimi = "mcpweave.adapters.cli_agents:KimiAdapter"
+mistral-vibe = "mcpweave.adapters.mistral_vibe:MistralVibeAdapter"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
